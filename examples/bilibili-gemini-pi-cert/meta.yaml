@@ -1,0 +1,17 @@
+# 脱敏公开样例 — 不包含真实第三方转录全文、账号、密钥、付款链接或私有路径
+slug: "bilibili-gemini-pi-cert"
+source: "https://www.bilibili.com/video/BVxxxxxxxxxx/"
+source_type: "bilibili"
+source_author: "example-up"
+source_title: "示例视频：某会员活动认证流程与账号安全风险"
+source_duration_sec: 387
+captured_at: "2026-05-10"
+pipeline:
+  fetch: "yt-dlp 直连（B 站不挂代理）"
+  transcribe: "faster-whisper base / int8 / CPU"
+  whisper_lang: "zh"
+  llm_model: "gpt-4o-mini 等任意 OpenAI 兼容端点"
+notes:
+  - "yt-dlp 直接抓 BV URL 偶尔 412，可降级走 Bilibili API web-interface/view + player/wbi/playurl"
+  - "Whisper base 模型对小众专有名词误识严重 — 见 transcript.txt"
+  - "总结环节由 LLM 自动纠正大部分专有名词，但仍建议人工 review 关键数字"

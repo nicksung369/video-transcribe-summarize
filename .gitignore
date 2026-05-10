@@ -1,0 +1,33 @@
+.env
+.env.*
+!.env.example
+.envrc
+out/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+*.py[cod]
+*$py.class
+
+# Downloaded media / generated artifacts
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.vtt
+*.info.json
+
+# Local auth / model files
+cookies*.txt
+*.sqlite
+*.db
+*.bin
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
